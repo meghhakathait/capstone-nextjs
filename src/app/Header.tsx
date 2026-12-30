@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getCurrentUser } from "./lib/session";
+import { getCurrentUser, requireAdmin } from "./lib/session";
 import LogoutButton from "./(auth)/logout/LogoutButton";
 import { Heart, ShoppingBag, User, User2 } from "lucide-react";
 import CategoryNav from "@/components/CategoryNav";
@@ -8,6 +8,7 @@ import { getCartCount } from "./lib/cart";
 
 export default async function Header() {
   const user = await getCurrentUser();
+  // const admin = await requireAdmin()
   const cartCount = user ? await getCartCount(user.id) : 0;
   console.log(user);
   return (
@@ -26,6 +27,8 @@ export default async function Header() {
             <Link href="/products" className="flex gap-1">
               Product
             </Link>
+
+            <Link href="/admin/slider">Slider</Link>
 
             <div className="absolute hidden bg-white p-2 shadow-lg group-hover:flex gap-15 min-w-xl">
               <div>

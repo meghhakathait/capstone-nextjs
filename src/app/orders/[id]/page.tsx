@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { formatPrice } from "@/app/lib/format";
 import { cancelOrder } from "../action";
 import OrderStatusBadge from "@/components/OrderStatusBadge";
-import { not } from "@prisma/orm-postgres/orm-client";
+import Link from "next/link";
 
 //bcoz hrr order ka diff id hogi nd multiple orders ho skte hai
 export default async function OrderPage({
@@ -20,11 +20,11 @@ export default async function OrderPage({
     notFound();
   }
 
-  //only user nd admin see the order details
+  // only user nd admin see the order details
   const isOwner = order?.userId === user.id;
-  const isAdmin = user.role === "ADMIN";
-  if (!order || (!isOwner || !isAdmin)) {
-    notFound;
+  const isAdmin = user.role === "ADMIN"; // can do it on admin page also
+  if (!order || !isOwner || !isAdmin) {
+    notFound();
   }
 
   const items = await db.orm.public.OrderItem.include("product")
@@ -41,6 +41,20 @@ export default async function OrderPage({
         Placed on {order.createdAt} -
         <OrderStatusBadge status={order.status} />
       </p>
+
+      <p>
+        Payment:{" "}
+        {order.paymentMethod === "ONLINE"
+          ? "Online (UPI/Card)"
+          : "Cash on Delivery"}
+      </p>
+
+      {isOwner &&
+        order.paymentMethod === "ONLINE" &&
+        order.status === "PENDING" && (
+          <Link href={`/orders/${order.id}/pay`}>Pay Now</Link>
+        )}
+      {order.razorpayPaymentId && <p>Payment Id: {order.razorpayPaymentId}</p>}
 
       <ul className="space-y-1">
         {items.map((item) => (

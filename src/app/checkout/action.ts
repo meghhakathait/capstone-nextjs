@@ -6,6 +6,7 @@ import { calculateTotal, getCartItems } from "../lib/cart";
 import { formatAddress } from "../lib/format";
 import { parseCheckoutForm } from "../lib/checkout";
 import { redirect } from "next/navigation";
+import { ensureRazorpayOrder } from "../lib/payments";
 
 //yha hum form k through data bhejege isliye prevState nd formData use kr rhe hai
 export async function addAddress(
@@ -104,7 +105,7 @@ export async function placeOrder(
     const order = await tx.orm.public.Order.create({
       userId: user.id,
       total,
-      status,
+      status: "PENDING", //initially pending because we will update it after payment success
       addressText,
       paymentMethod: input.paymentMethod, //ye ab verify hokr aara hai
     });
@@ -123,6 +124,16 @@ export async function placeOrder(
   });
 
   revalidatePath("/", "layout");
+
+  if (input.paymentMethod === "ONLINE") {
+    try {
+      await ensureRazorpayOrder(orderId);
+    } catch (err) {
+      console.error("could not create the razorpay order", err);
+    }
+
+    redirect(`/orders/${orderId}/pay`);
+  }
   redirect(`/orders/${orderId}`);
 
   // return { message: "Valid payment and address selected" };
