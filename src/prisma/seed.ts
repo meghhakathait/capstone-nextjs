@@ -26,7 +26,7 @@ async function main() {
         "A high-end smartphone with a sleek design and powerful features",
       price: 699.99,
       categoryId: electronics.id,
-      imageUrl: "/placeholder.png",
+      imageUrl: "/placeholder.png", // / means public folder
     },
     {
       name: "Smartwatch",

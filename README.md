@@ -38,6 +38,8 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
  //ek user k multiple address ho skte isliye unique nhi hoga
 
+// id      String     @id @default(uuid())  - we can do like this also ye ek unique text create kr dega
+
  model User {
   id         Int      @id @default(autoincrement())
   email      String   @unique
@@ -48,6 +50,7 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
   orders     Order[]
   createdAt  TimestamptzString @default(now())
   updatedAt  temporal.updatedAtString()
+   @@unique([name,state]) --to make multiple fields unique
 }
 
 model Cart {
@@ -56,7 +59,7 @@ model Cart {
   userId    Int      @unique
   items     CartItem[]
 }
- // user mai pura User vala table ayega nd hum relation bata rhe hai Cart mai userId or reference hum User mai id ka diya hai (basically dono id haito same hi). actually mai user ka data cart mai save nhi hoga yha user vali line chalegi jismai User hai nd then vo User vale table mai jayega data lene k liye. jum hum get kerege tb ye usi table se utha k dega details
+ // user mai pura User vala table ayega nd hum relation bata rhe hai Cart mai userId or reference hum User mai id ka diya hai (basically dono id haito same hi). actually mai user ka data cart mai save nhi hoga ..yha user vali line chalegi jismai User hai nd then vo User vale table mai jayega data lene k liye. jum hum get kerege tb ye usi table se utha k dega details
 
  // for grouping - we use parenthesis like (auth) then we further add folder in it like login and register 
  // path is - /register and /login hi banega just grouping krni thi that why we make like that

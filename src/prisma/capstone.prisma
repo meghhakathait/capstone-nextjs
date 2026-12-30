@@ -15,8 +15,7 @@ enum OrderStatus {
 
 enum PaymentMethod {
   CASH_ON_DELIVERY
-  UPI
-  CARD
+  ONLINE
 }
 
 model User {
@@ -100,16 +99,18 @@ model Address {
 }
 
 model Order {
-  id             Int              @id @default(autoincrement())
-  user           User             @relation(fields:[userId], references:[id]) 
-  userId         Int    
-  total          Float
-  status         OrderStatus      @default(PENDING)
-  addressText    String        
-  paymentMethod  PaymentMethod    @default(CASH_ON_DELIVERY)
-  orderItems     OrderItem[] 
-  createdAt      TimestamptzString @default(now())
-  updatedAt      temporal.updatedAtString()
+  id                Int              @id @default(autoincrement())
+  user              User             @relation(fields:[userId], references:[id]) 
+  userId            Int    
+  total             Float
+  status            OrderStatus      @default(PENDING)
+  addressText       String        
+  paymentMethod     PaymentMethod    @default(CASH_ON_DELIVERY)
+  razorpayOrderId   String?  @unique
+  razorpayPaymentId String? @unique
+  orderItems        OrderItem[] 
+  createdAt         TimestamptzString @default(now())
+  updatedAt         temporal.updatedAtString()
 }
 
 model OrderItem {
@@ -122,11 +123,15 @@ model OrderItem {
   price       Float
 }
 
-modal  SliderItem{
+model  SliderItem{
   id            Int       @id @default(autoincrement()) 
   title         String  
   description   String
   imageUrl      String
   cta           String 
-  order         Int         
+  order         Int       
+  endDate       TimestamptzString
+  isActive      Boolean @default(true)
+  createdAt     TimestamptzString @default(now())
+  updatedAt     temporal.updatedAtString()  
 }
