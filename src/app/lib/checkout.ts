@@ -1,13 +1,13 @@
-
-export const PAYMENT_METHODS = ["CASH_ON_DELIVERY", "UPI", "CARD"] as const; // this will make the array read only and we cannot assign any other value also .0 ="CASH_ONDELIVERY"
+export const PAYMENT_METHODS = ["CASH_ON_DELIVERY", "ONLINE"] as const; // this will make the array read only and we cannot assign any other value also .0 ="CASH_ONDELIVERY"
 
 export type PaymentMethod = (typeof PAYMENT_METHODS)[number];
 
 // Record mai key:value aate hai jo humne uper define kr diya hai
 export const PAYMENT_LABELS: Record<PaymentMethod, string> = {
   CASH_ON_DELIVERY: "Cash on Delivery",
-  UPI: "UPI",
-  CARD: "Credit/Debit Card",
+  ONLINE: "Online Payment(UPI,Credit/Debit Card)",
+  // UPI: "UPI",
+  // CARD: "Credit/Debit Card",  now these 2 handle by razorpay so we dont need to handle them here
 };
 
 //type hamara strictly match hona chahiye
